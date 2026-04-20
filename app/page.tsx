@@ -1,64 +1,127 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { motion } from "motion/react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="flex min-h-screen items-center justify-center bg-black">
+      <main className="flex w-full max-w-3xl flex-col items-center justify-center gap-12 px-4 py-16">
+        {/* Logos */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-8"
+        >
+          {/* Better Auth Logo */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 500 500"
+            className="h-18 w-18"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <path fill="#fff" d="M0 0h500v500H0z" />
+            <path
+              fill="#000"
+              d="M69 121h86.988v259H69zM337.575 121H430v259h-92.425z"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <path
+              fill="#000"
+              d="M427.282 121v83.456h-174.52V121zM430 296.544V380H252.762v-83.456z"
+            />
+            <path fill="#000" d="M252.762 204.455v92.089h-96.774v-92.089z" />
+          </svg>
+
+          {/* Next.js Logo */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 180 180"
+            className="h-18 w-18"
           >
-            Documentation
-          </a>
-        </div>
+            <mask
+              id="mask0_408_139"
+              style={{ maskType: "alpha" }}
+              width="180"
+              height="180"
+              x="0"
+              y="0"
+              maskUnits="userSpaceOnUse"
+            >
+              <circle cx="90" cy="90" r="90" fill="black" />
+            </mask>
+            <g mask="url(#mask0_408_139)">
+              <circle cx="90" cy="90" r="90" fill="black" />
+              <path
+                fill="url(#paint0_linear_408_139)"
+                d="M149.508 157.52L69.142 54H54v71.97h12.114V69.384l73.885 95.461a90.304 90.304 0 009.509-7.325z"
+              />
+              <path fill="url(#paint1_linear_408_139)" d="M115 54h12v72h-12z" />
+            </g>
+            <defs>
+              <linearGradient
+                id="paint0_linear_408_139"
+                x1="109"
+                x2="144.5"
+                y1="116.5"
+                y2="160.5"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="white" />
+                <stop offset="1" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient
+                id="paint1_linear_408_139"
+                x1="121"
+                x2="120.799"
+                y1="54"
+                y2="106.875"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="white" />
+                <stop offset="1" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </motion.div>
+
+        {/* Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-center text-3xl font-bold text-white sm:text-5xl"
+        >
+          Better Auth + Next.js
+        </motion.h1>
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-center text-lg text-gray-400 max-w-2xl"
+        >
+          A modern authentication solution built with Better Auth and Next.js.
+          Secure, fast, and easy to use. Get started by signing up or logging
+          into your account.
+        </motion.p>
+
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="flex items-center gap-4"
+        >
+          <Button asChild size="lg" variant="outline">
+            <Link href="/login">Login</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/signup">Sign Up</Link>
+          </Button>
+        </motion.div>
       </main>
     </div>
   );
